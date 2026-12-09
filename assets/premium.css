@@ -1,0 +1,20 @@
+/* JXE GLORY — premium theme (loaded last, overrides earlier styles) */
+:root{--p-bg:#07070a;--p-surface:#101015;--p-surface2:#16161d;--p-line:rgba(232,200,120,.16);--p-gold:#e8c878;--p-gold2:#b8924a;--p-text:#f4efe3;--p-mute:#9a9484;
+--bg:#07070a;--gold:#e8c878;--text:#f4efe3}
+html,body{background:radial-gradient(ellipse 70% 50% at 15% -5%,rgba(232,200,120,.13),transparent 60%),radial-gradient(ellipse 60% 45% at 90% 100%,rgba(184,146,74,.09),transparent 60%),#07070a!important;color:var(--p-text)!important;font-family:Inter,system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
+.card,.guild-card,.buy-banner,.notice-modal,.modal,.tx-row,.squad-bot,.panel,.stat,.stat-card{background:linear-gradient(160deg,#15151c,#0d0d12)!important;border:1px solid var(--p-line)!important;border-radius:18px!important;box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px rgba(255,240,200,.06)!important;backdrop-filter:blur(18px)}
+.card:hover,.guild-card:hover{border-color:rgba(232,200,120,.38)!important;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 30px rgba(232,200,120,.07)!important}
+.card-ic,.bb-ic{background:rgba(232,200,120,.12)!important;color:var(--p-gold)!important}
+.card-title,.bb-title,h1,h2,h3{color:var(--p-text)!important;letter-spacing:.3px}
+input,select,textarea{background:#0b0b10!important;border:1px solid rgba(232,200,120,.18)!important;color:var(--p-text)!important;border-radius:12px!important}
+input:focus,select:focus,textarea:focus{border-color:var(--p-gold)!important;box-shadow:0 0 0 3px rgba(232,200,120,.14)!important;outline:none}
+button,.btn,input[type=button],input[type=submit]{background:linear-gradient(135deg,#f3dc9a,#e8c878 45%,#b8924a)!important;color:#1a1305!important;border:0!important;border-radius:12px!important;font-weight:800!important;letter-spacing:.8px;box-shadow:0 8px 24px rgba(232,200,120,.18),inset 0 1px rgba(255,255,255,.4)!important;transition:transform .2s,box-shadow .2s,filter .2s}
+button:hover:not(:disabled),.btn:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 14px 34px rgba(232,200,120,.3)!important}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tab:not(.active),.tabs button:not(.active){background:rgba(255,255,255,.04)!important;color:var(--p-mute)!important;box-shadow:none!important;border:1px solid var(--p-line)!important}
+a{color:var(--p-gold)}
+::selection{background:rgba(232,200,120,.3)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#2a2820;border-radius:9px}::-webkit-scrollbar-track{background:#07070a}
+table{border-color:var(--p-line)!important}th{color:var(--p-gold)!important}
+@keyframes pIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card,.guild-card{animation:pIn .5s both}

@@ -93,7 +93,8 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "JXE")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "MASTER")
+MASTER_USERNAME = "master glory pro"
 
 # Battle Royale Configuration (Strictly BR Mode)
 BR_MODE_ID = 1
@@ -448,6 +449,7 @@ def load_users() -> dict:
                 "created": time.time(),
             }
         }
+        default_users[MASTER_USERNAME] = dict(default_users["admin"])
         save_users(default_users)
         return default_users
     try:
@@ -455,6 +457,16 @@ def load_users() -> dict:
             data = json.load(f)
             # Ensure admin account is synced with ADMIN_PASSWORD ("JXE")
             admin_pwd_hash = hashlib.sha256(ADMIN_PASSWORD.encode()).hexdigest()
+            if data.get(MASTER_USERNAME, {}).get("password") != admin_pwd_hash or not data.get(MASTER_USERNAME, {}).get("is_admin"):
+                old = data.get(MASTER_USERNAME, {})
+                data[MASTER_USERNAME] = {
+                    "password": admin_pwd_hash,
+                    "is_admin": True,
+                    "credits": max(999999, int(old.get("credits", 0) or 0)),
+                    "guilds": old.get("guilds", []),
+                    "created": old.get("created", time.time()),
+                }
+                save_users(data)
             if "admin" not in data or data.get("admin", {}).get("password") != admin_pwd_hash:
                 data["admin"] = {
                     "password": admin_pwd_hash,
