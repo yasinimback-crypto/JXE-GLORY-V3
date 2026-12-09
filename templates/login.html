@@ -4,115 +4,219 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MASTER GLORY PRO — Sign In</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{width:100%;max-width:440px;padding:40px 34px;position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,#8b5cf6,#22d3ee,transparent)}
-.logo-row{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-.logo-box{width:56px;height:56px;border-radius:16px;overflow:hidden;border:1px solid rgba(139,92,246,.4);box-shadow:0 0 30px rgba(139,92,246,.2);background:#000}
-.logo-box img{width:100%;height:100%;object-fit:cover}
-.brand-name{font-family:Orbitron,sans-serif;font-size:21px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#fff,#a78bfa 55%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-sub{color:#8e94bb;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-top:4px}
-.tabs{display:flex;gap:8px;margin-bottom:22px}
-.tab{flex:1;padding:12px;font-size:12px;text-transform:uppercase;cursor:pointer;border-radius:11px!important}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#070816;--panel:#0d0f24;--line:rgba(139,92,246,.22);--v:#8b5cf6;--v2:#a78bfa;--c:#22d3ee;--text:#eef0ff;--mute:#8e94bb}
+html,body{min-height:100%;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--ink)}
+body{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;overflow-x:hidden}
+
+/* Left showcase */
+.show{position:relative;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  background:radial-gradient(circle at 20% 15%,rgba(139,92,246,.45),transparent 45%),radial-gradient(circle at 85% 85%,rgba(34,211,238,.28),transparent 42%),linear-gradient(160deg,#120a33,#070816 70%)}
+.show:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 40% 40%,#000,transparent 75%)}
+.brand{position:relative;display:flex;align-items:center;gap:14px}
+.brand img{width:48px;height:48px;border-radius:14px;object-fit:cover;border:1px solid var(--line)}
+.brand b{font-family:Sora,sans-serif;font-size:19px;letter-spacing:2px}
+.hero{position:relative}
+.hero h1{font-family:Sora,sans-serif;font-size:clamp(34px,4.2vw,58px);line-height:1.05;font-weight:800;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,var(--v2),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:18px;max-width:440px;color:#b4b9dc;line-height:1.6;font-size:15px}
+.chips{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.chips span{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12px;font-weight:600;color:#cfd3f5;backdrop-filter:blur(10px)}
+.chips i{color:var(--c);margin-right:7px}
+
+/* Right form */
+.side{display:flex;align-items:center;justify-content:center;padding:32px 24px;background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.12),transparent 60%),var(--ink)}
+.box{width:100%;max-width:410px}
+.mascot{width:190px;height:150px;margin:0 auto -18px;display:block;position:relative;z-index:2;overflow:visible}
+.card{position:relative;padding:34px 30px 28px;border-radius:26px;background:linear-gradient(170deg,#13152f,#0b0d21);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px rgba(255,255,255,.06)}
+.card h2{font-family:Sora,sans-serif;font-size:22px;text-align:center;margin-top:8px}
+.card .sub{text-align:center;color:var(--mute);font-size:13px;margin:6px 0 22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#080a1c;border:1px solid var(--line);margin-bottom:20px}
+.tab{padding:11px;border:0;border-radius:11px;background:transparent;color:var(--mute);font:700 12px Sora,sans-serif;letter-spacing:.6px;cursor:pointer;transition:.2s}
+.tab.active{color:#fff;background:linear-gradient(135deg,#7c3aed,#8b5cf6);box-shadow:0 6px 18px rgba(124,58,237,.4)}
 .field{position:relative;margin-bottom:13px}
-.field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#a78bfa;font-size:14px}
-.field input{width:100%;padding:15px 16px 15px 44px;font-size:14px}
+.field>i.ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--v2);font-size:14px;pointer-events:none}
+.field input{width:100%;padding:15px 46px 15px 44px;border-radius:14px;border:1px solid rgba(139,92,246,.25);background:#080a1c;color:#fff;font-size:14px;outline:none;transition:.2s}
+.field input:focus{border-color:var(--c);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer}
+.eye:hover{color:#fff}
 #confirm-field{display:none}
-.btn{width:100%;margin-top:8px;padding:15px;font-size:13px;text-transform:uppercase;cursor:pointer}
-.err{min-height:16px;text-align:center;margin-top:10px;color:#ff7a7a;font-size:12px;font-weight:700}
-.foot{margin-top:24px;padding-top:16px;border-top:1px solid rgba(139,92,246,.14);text-align:center;color:#5c6290;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600}
-@media(max-width:480px){.card{padding:30px 22px}.field input{font-size:16px}}
+.btn{width:100%;margin-top:8px;padding:15px;border:0;border-radius:14px;cursor:pointer;font:800 13px Sora,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#7c3aed,#8b5cf6 55%,#22d3ee);box-shadow:0 12px 30px rgba(124,58,237,.4);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(34,211,238,.3)}
+.err{min-height:18px;text-align:center;margin-top:10px;color:#ff7a8c;font-size:12.5px;font-weight:600}
+.foot{margin-top:18px;text-align:center;color:#5c6290;font-size:10.5px;letter-spacing:2px;text-transform:uppercase}
+
+/* Mascot parts */
+.pupil{transition:transform .12s ease-out}
+.lid{transform-origin:center;transition:transform .15s}
+.eyes{animation:blink 5s infinite;transform-origin:100px 78px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.arm{transition:transform .45s cubic-bezier(.34,1.45,.5,1),opacity .25s;opacity:0}
+.mascot.cover .arm,.mascot.peek .arm{opacity:1}
+.arm.l{transform:translate(-26px,120px) rotate(-18deg)}
+.arm.r{transform:translate(26px,120px) rotate(18deg)}
+.mascot.cover .arm.l{transform:translate(2px,0) rotate(0)}
+.mascot.cover .arm.r{transform:translate(-2px,0) rotate(0)}
+.mascot.cover .eyes{animation:none}
+.mascot.peek .arm.l{transform:translate(-14px,38px) rotate(-8deg)}
+.mascot.peek .arm.r{transform:translate(14px,38px) rotate(8deg)}
+.mouth{transition:.2s}
+.mascot.cover .mouth{transform:translateY(2px) scaleX(.85)}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+
+@media(max-width:900px){body{grid-template-columns:1fr}.show{display:none}.side{min-height:100vh}}
 </style>
-<link rel="stylesheet" href="/assets/premium.css">
 </head>
 <body>
-<div class="card">
-    <div class="logo-row">
-        <div class="logo-box"><img src="../assets/guild-emblem.png" alt=""></div>
-        <div>
-            <div class="brand-name">MASTER GLORY PRO</div>
-            <div class="brand-sub">Bot Control Panel</div>
-        </div>
-    </div>
+<section class="show">
+  <div class="brand"><img src="/assets/guild-emblem.png" alt=""><b>MASTER GLORY PRO</b></div>
+  <div class="hero">
+    <h1>Run your guild.<br><span>Own the glory.</span></h1>
+    <p>One control room for squads, credits and live clan glory. Sign in to launch bots, watch matches and track the weekly climb.</p>
+  </div>
+  <div class="chips"><span><i class="fa-solid fa-bolt"></i>Live squads</span><span><i class="fa-solid fa-chart-line"></i>Glory tracking</span><span><i class="fa-solid fa-shield-halved"></i>Secure sessions</span></div>
+</section>
 
-    <div class="tabs">
-        <button class="tab active" onclick="switchTab('login',this)">Login</button>
-        <button class="tab" onclick="switchTab('register',this)">Sign Up</button>
-    </div>
+<section class="side">
+  <div class="box">
+    <svg class="mascot" id="mascot" viewBox="0 0 200 150" aria-hidden="true">
+      <defs>
+        <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+        <linearGradient id="handG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+      </defs>
+      <g class="float">
+        <!-- ears -->
+        <path d="M44 62 L52 20 L84 44 Z" fill="#7c3aed"/><path d="M156 62 L148 20 L116 44 Z" fill="#7c3aed"/>
+        <path d="M54 54 L57 33 L72 45 Z" fill="#c4b5fd"/><path d="M146 54 L143 33 L128 45 Z" fill="#c4b5fd"/>
+        <!-- head -->
+        <ellipse cx="100" cy="86" rx="64" ry="58" fill="url(#bodyG)"/>
+        <ellipse cx="100" cy="106" rx="40" ry="28" fill="#ede9fe" opacity=".18"/>
+        <!-- eyes -->
+        <g class="eyes">
+          <ellipse cx="76" cy="78" rx="15" ry="17" fill="#fff"/>
+          <ellipse cx="124" cy="78" rx="15" ry="17" fill="#fff"/>
+          <g class="pupil" id="pupilL"><circle cx="76" cy="80" r="8" fill="#0b0d21"/><circle cx="73" cy="76" r="2.6" fill="#fff"/></g>
+          <g class="pupil" id="pupilR"><circle cx="124" cy="80" r="8" fill="#0b0d21"/><circle cx="121" cy="76" r="2.6" fill="#fff"/></g>
+        </g>
+        <!-- cheeks, nose, mouth -->
+        <ellipse cx="56" cy="104" rx="9" ry="5.5" fill="#f0abfc" opacity=".45"/><ellipse cx="144" cy="104" rx="9" ry="5.5" fill="#f0abfc" opacity=".45"/>
+        <ellipse cx="100" cy="98" rx="5" ry="3.5" fill="#0b0d21"/>
+        <path class="mouth" d="M88 108 Q100 120 112 108" stroke="#0b0d21" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- hands -->
+        <g class="arm l"><rect x="44" y="52" width="38" height="70" rx="19" fill="url(#handG)"/><rect x="50" y="52" width="6" height="22" rx="3" fill="#6d28d9" opacity=".35"/><rect x="62" y="52" width="6" height="22" rx="3" fill="#6d28d9" opacity=".35"/></g>
+        <g class="arm r"><rect x="118" y="52" width="38" height="70" rx="19" fill="url(#handG)"/><rect x="132" y="52" width="6" height="22" rx="3" fill="#6d28d9" opacity=".35"/><rect x="144" y="52" width="6" height="22" rx="3" fill="#6d28d9" opacity=".35"/></g>
+      </g>
+    </svg>
 
-    <form onsubmit="submitForm(event)">
-        <div class="field"><i class="fa-solid fa-user"></i>
-            <input id="username" type="text" placeholder="Username" autocomplete="off" required>
+    <div class="card">
+      <h2 id="title">Welcome back</h2>
+      <p class="sub" id="sub">Sign in to your control room</p>
+      <div class="tabs">
+        <button class="tab active" type="button" onclick="switchTab('login',this)">LOGIN</button>
+        <button class="tab" type="button" onclick="switchTab('register',this)">SIGN UP</button>
+      </div>
+      <form onsubmit="submitForm(event)">
+        <div class="field"><i class="ic fa-solid fa-user"></i>
+          <input id="username" type="text" placeholder="Username" autocomplete="off" required>
         </div>
-        <div class="field"><i class="fa-solid fa-lock"></i>
-            <input id="password" type="password" placeholder="Password" autocomplete="off" required>
+        <div class="field"><i class="ic fa-solid fa-lock"></i>
+          <input id="password" type="password" placeholder="Password" autocomplete="off" required>
+          <button class="eye" type="button" id="eye" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
         </div>
-        <div class="field" id="confirm-field"><i class="fa-solid fa-lock"></i>
-            <input id="confirm" type="password" placeholder="Confirm Password" autocomplete="off">
+        <div class="field" id="confirm-field"><i class="ic fa-solid fa-lock"></i>
+          <input id="confirm" type="password" placeholder="Confirm Password" autocomplete="off">
         </div>
         <div id="err" class="err"></div>
-        <button class="btn" type="submit" id="submit-btn">
-            <i class="fa-solid fa-right-to-bracket"></i> Sign In
-        </button>
-    </form>
-
-    <div class="foot">MASTER GLORY PRO SYSTEM</div>
-</div>
+        <button class="btn" type="submit" id="submit-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+      </form>
+      <div class="foot">MASTER GLORY PRO SYSTEM</div>
+    </div>
+  </div>
+</section>
 
 <script>
-let mode = "login";
+const $ = id => document.getElementById(id);
+const mascot = $("mascot"), pL = $("pupilL"), pR = $("pupilR");
+const user = $("username"), pass = $("password"), conf = $("confirm");
+let mode = "login", showPw = false, focusOn = null;
+
+function look(dx, dy){
+  const t = `translate(${dx}px,${dy}px)`;
+  pL.style.transform = t; pR.style.transform = t;
+}
+function clamp(v, m){ return Math.max(-m, Math.min(m, v)); }
+
+// Eyes follow the mouse while the user is not typing a password
+document.addEventListener("mousemove", e => {
+  if (mascot.classList.contains("cover") || focusOn === "user") return;
+  const r = mascot.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height * .52;
+  look(clamp((e.clientX - cx) / 22, 6), clamp((e.clientY - cy) / 22, 5));
+});
+
+// While typing the username, look at the text as it grows
+function trackUser(){
+  const p = Math.min(user.value.length, 24) / 24;
+  look(-5 + p * 10, 4);
+}
+user.addEventListener("focus", () => { focusOn = "user"; uncover(); trackUser(); });
+user.addEventListener("input", trackUser);
+user.addEventListener("blur", () => { focusOn = null; });
+
+// Password fields: close the eyes with both hands
+function cover(){
+  mascot.classList.remove("peek");
+  if (showPw) { mascot.classList.remove("cover"); mascot.classList.add("peek"); look(-6, -1); }
+  else { mascot.classList.add("cover"); }
+}
+function uncover(){ mascot.classList.remove("cover", "peek"); }
+[pass, conf].forEach(el => {
+  el.addEventListener("focus", () => { focusOn = "pass"; cover(); });
+  el.addEventListener("blur", () => { focusOn = null; if (document.activeElement !== pass && document.activeElement !== conf) uncover(); });
+});
+
+// Show/hide password: hands drop to a peek while visible
+$("eye").addEventListener("click", () => {
+  showPw = !showPw;
+  pass.type = showPw ? "text" : "password";
+  conf.type = showPw ? "text" : "password";
+  $("eye").innerHTML = showPw ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+  if (focusOn === "pass" || document.activeElement === pass) cover();
+  pass.focus();
+});
 
 function switchTab(m, btn){
-    mode = m;
-    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById("submit-btn").innerHTML = m === "login"
-        ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In'
-        : '<i class="fa-solid fa-user-plus"></i> Create Account';
-    document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
-    document.getElementById("err").innerText = "";
-    document.getElementById("confirm").value = "";
+  mode = m;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  $("submit-btn").innerHTML = m === "login" ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In' : '<i class="fa-solid fa-user-plus"></i> Create Account';
+  $("title").textContent = m === "login" ? "Welcome back" : "Create your account";
+  $("sub").textContent = m === "login" ? "Sign in to your control room" : "Join MASTER GLORY PRO in seconds";
+  $("confirm-field").style.display = m === "register" ? "block" : "none";
+  $("err").textContent = ""; conf.value = "";
 }
 
 async function submitForm(e){
-    e.preventDefault();
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
-    const err = document.getElementById("err");
-    err.innerText = "";
-
-    if(mode === "register"){
-        const confirm = document.getElementById("confirm").value;
-        if(password !== confirm){
-            err.innerText = "❌ Password doesn't match!";
-            return;
-        }
+  e.preventDefault();
+  const username = user.value.trim(), password = pass.value, err = $("err");
+  err.textContent = "";
+  if (mode === "register" && password !== conf.value){ err.textContent = "Passwords do not match"; return; }
+  try{
+    const r = await fetch("/api/auth/" + mode, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username, password})});
+    const d = await r.json();
+    if (d.ok){
+      if (mode === "register"){
+        const r2 = await fetch("/api/auth/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username, password})});
+        const d2 = await r2.json();
+        if (d2.ok){ location.href = "/dashboard"; return; }
+      } else { location.href = "/dashboard"; return; }
     }
-
-    try{
-        const r = await fetch("/api/auth/" + mode, {
-            method:"POST", headers:{"Content-Type":"application/json"},
-            body: JSON.stringify({username, password})
-        });
-        const d = await r.json();
-        if(d.ok){
-            if(mode === "register"){
-                const r2 = await fetch("/api/auth/login", {
-                    method:"POST", headers:{"Content-Type":"application/json"},
-                    body: JSON.stringify({username, password})
-                });
-                const d2 = await r2.json();
-                if(d2.ok){ location.href = "/dashboard"; return; }
-            } else {
-                location.href = "/dashboard"; return;
-            }
-        }
-        err.innerText = d.error || "Failed";
-    }catch(ex){ err.innerText = "Network error"; }
+    err.textContent = d.error || "Failed";
+  }catch(ex){ err.textContent = "Network error"; }
 }
 </script>
 </body>
