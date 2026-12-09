@@ -689,6 +689,7 @@ button.dtl-btn.accent{background:rgba(139,92,246,.12)!important;border-color:rgb
 }
 </style>
 <link rel="stylesheet" href="/assets/premium.css">
+<link rel="stylesheet" href="/assets/layout.css">
 </head>
 <body>
 
@@ -715,6 +716,14 @@ button.dtl-btn.accent{background:rgba(139,92,246,.12)!important;border-color:rgb
 
     <!-- HOME -->
     <div class="tab-page active" id="page-home">
+        <div class="hero-strip">
+            <div>
+                <div class="hs-kicker">CONTROL ROOM</div>
+                <div class="hs-title">Welcome back, <span id="hs-user">master</span></div>
+                <div class="hs-sub">Launch squads, watch live matches and grow your guild glory.</div>
+            </div>
+            <div class="hs-stat"><i class="fa-solid fa-coins"></i><div><b id="hs-credits">0</b><span>Credits</span></div></div>
+        </div>
         <div class="buy-banner" onclick="openBuyCredits()">
             <div class="bb-left">
                 <div class="bb-ic"><i class="fa-solid fa-cart-shopping"></i></div>
@@ -2247,6 +2256,13 @@ document.addEventListener("visibilitychange", ()=>{
 });
 
 loadMe().then(()=>{ loadBots(); checkNotices(); });
+</script>
+<script>
+(function(){
+  const cv=document.getElementById("credits-value"), hc=document.getElementById("hs-credits"), hu=document.getElementById("hs-user"), au=document.getElementById("avatar-uname");
+  const sync=()=>{ if(cv&&hc) hc.textContent=cv.textContent; if(au&&hu){ const n=(au.textContent||"").replace("@","").trim(); if(n&&n!=="user") hu.textContent=n; } };
+  sync(); [cv,au].forEach(e=>e&&new MutationObserver(sync).observe(e,{childList:true,characterData:true,subtree:true}));
+})();
 </script>
 </body>
 </html>
